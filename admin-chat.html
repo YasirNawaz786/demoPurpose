@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Chat Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white flex h-screen">
+
+  <!-- USER LIST -->
+  <div class="w-1/4 bg-gray-800 p-4 overflow-y-auto">
+    <h2 class="font-bold mb-3">Users</h2>
+    <ul id="userList"></ul>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="flex-1 flex flex-col">
+    <div class="bg-gray-800 p-3 font-semibold">
+      Chat with: <span id="activeUser">None</span>
+    </div>
+
+    <div id="chatMessages" class="flex-1 p-4 overflow-y-auto"></div>
+
+    <div class="flex p-3 gap-2 bg-gray-800">
+      <input
+        id="adminMessage"
+        placeholder="Type reply..."
+        class="flex-1 p-2 rounded text-black"
+      />
+      <button
+        onclick="sendAdminMessage()"
+        class="bg-blue-600 px-4 rounded"
+      >
+        Send
+      </button>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

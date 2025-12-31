@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white p-6">
+
+  <h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- USERS -->
+    <div class="bg-slate-800 p-4 rounded">
+      <h2 class="font-semibold mb-2">Users</h2>
+      <ul id="usersList" class="text-sm space-y-1"></ul>
+    </div>
+
+    <!-- TRADES -->
+    <div class="bg-slate-800 p-4 rounded">
+      <h2 class="font-semibold mb-2">Trades</h2>
+      <ul id="tradesList" class="text-sm space-y-1"></ul>
+    </div>
+
+  </div>
+
+  <!-- FUNDS CONTROL -->
+  <div class="bg-slate-800 p-4 rounded mt-6 max-w-md">
+    <h2 class="font-semibold mb-3">Add / Remove Funds</h2>
+
+    <input
+      id="fundEmail"
+      class="w-full mb-2 p-2 text-black rounded"
+      placeholder="User Email"
+    />
+
+    <input
+      id="fundAmount"
+      type="number"
+      class="w-full mb-3 p-2 text-black rounded"
+      placeholder="Amount"
+    />
+
+    <div class="flex gap-2">
+      <button onclick="addFund()" class="bg-green-600 px-4 py-2 rounded">
+        Add Fund
+      </button>
+      <button onclick="removeFund()" class="bg-red-600 px-4 py-2 rounded">
+        Remove Fund
+      </button>
+    </div>
+  </div>
+<div class="bg-slate-800 p-4 rounded mt-6 max-w-md">
+  <h2 class="font-semibold mb-3">Trade Freeze</h2>
+
+  <input
+    id="freezeEmail"
+    class="w-full mb-2 p-2 text-black rounded"
+    placeholder="User Email"
+  />
+
+  <div class="flex gap-2">
+    <button onclick="freezeTrade(true)" class="bg-red-600 px-4 py-2 rounded">
+      Freeze Trade
+    </button>
+    <button onclick="freezeTrade(false)" class="bg-green-600 px-4 py-2 rounded">
+      Unfreeze Trade
+    </button>
+  </div>
+</div>
+<!-- ANNOUNCEMENT -->
+<div class="bg-slate-800 p-4 rounded mt-6 max-w-md">
+  <h2 class="font-semibold mb-3">Announcement</h2>
+
+  <textarea
+    id="announcementText"
+    class="w-full mb-3 p-2 text-black rounded"
+    placeholder="Write announcement..."
+  ></textarea>
+
+  <button
+    onclick="postAnnouncement()"
+    class="bg-blue-600 px-4 py-2 rounded"
+  >
+    Post Announcement
+  </button>
+</div>
+
+
+  <script src="admin.js"></script>
+</body>
+</html>

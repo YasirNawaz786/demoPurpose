@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trade Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  
+<div
+  id="announcementBar"
+  class="hidden bg-yellow-500 text-black text-center py-2 font-semibold"
+></div>
+
+
+
+<!-- AUTH GUARD -->
+
+
+<div class="max-w-3xl mx-auto mt-10 bg-gray-800 p-6 rounded">
+
+  <h2 class="text-2xl mb-6 text-center font-semibold">
+    Trading Panel
+  </h2>
+
+  <!-- TRADE INPUT PANEL -->
+  <div class="grid grid-cols-2 gap-4">
+
+    <div>
+      <label class="block mb-1">Open Price</label>
+      <input id="openPrice" type="number" step="any"
+        class="w-full p-2 rounded text-black" />
+    </div>
+
+    <div>
+      <label class="block mb-1">Current Price</label>
+      <input id="currentPrice" type="number" step="any"
+        class="w-full p-2 rounded text-black" />
+    </div>
+
+    <div>
+      <label class="block mb-1">Lots</label>
+      <input id="lots" type="number" step="any"
+        class="w-full p-2 rounded text-black" />
+    </div>
+
+    <div>
+      <label class="block mb-1">Multiplier</label>
+      <input id="multiplier" type="number" step="any"
+        class="w-full p-2 rounded text-black" />
+    </div>
+  </div>
+
+  <!-- BUY / SELL BUTTONS -->
+  <div class="flex gap-4 mt-6">
+    <button id="buyBtn"
+      class="flex-1 bg-green-600 hover:bg-green-700 p-3 rounded font-semibold">
+      BUY
+    </button>
+
+    <button id="sellBtn"
+      class="flex-1 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold">
+      SELL
+    </button>
+  </div>
+
+  <!-- RESULT -->
+  <p id="result" class="mt-4 text-center text-lg"></p>
+
+  <!-- RUNNING TRADES -->
+  <hr class="my-6 border-gray-600">
+
+  <h3 class="text-xl mb-3">Running Trades</h3>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-center border border-gray-700">
+      <thead class="bg-gray-700">
+        <tr>
+          <th class="p-2 border border-gray-600">Type</th>
+          <th class="p-2 border border-gray-600">Open</th>
+          <th class="p-2 border border-gray-600">Current</th>
+          <th class="p-2 border border-gray-600">P/L</th>
+          <th class="p-2 border border-gray-600">Action</th>
+        </tr>
+      </thead>
+      <tbody id="tradeTable" class="bg-gray-800">
+        <!-- Running trades rows from JS -->
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<div class="flex justify-between mt-6">
+  <a href="market.html"
+     class="bg-gray-600 px-4 py-2 rounded">
+     Back to Market
+  </a>
+
+  <a href="trade-history.html"
+     class="bg-blue-600 px-4 py-2 rounded">
+     View History
+  </a>
+</div>
+
+<!-- TRADE LOGIC -->
+ <script src="announcement.js"></script>
+ <script src="auth.js"></script>
+<script src="trade.js"></script>
+
+</body>
+</html>
